@@ -63,5 +63,53 @@ class ProveedoresController extends Controller
         $proveedor->delete();
         return response()->json(['message' => 'Proveedor eliminado'], 200);
     }
+
+    //Gestionar los usuarios. 
+    public function buscarPorNombre(Request $request)
+    {
+        //aqui
+
+    function servicioUsuarios() {
+    header("Content-Type: application/json; charset=UTF-8");
+
+    // Detectar el método HTTP
+    $metodo = $_SERVER['REQUEST_METHOD'];
+
+    if ($metodo == 'GET') {
+        // Listado simulado de usuarios
+        $usuarios = [
+            ["id" => 1, "nombre" => "Ana García", "email" => "ana@cliente.com", "tipo" => "cliente"],
+            ["id" => 2, "nombre" => "Carlos López", "email" => "carlos@cliente.com", "tipo" => "cliente"],
+            ["id" => 3, "nombre" => "Admin Sistema", "email" => "admin@empresa.com", "tipo" => "administrador"]
+        ];
+
+        echo json_encode($usuarios, JSON_PRETTY_PRINT);
+
+    } elseif ($metodo == 'POST') {
+        // Registrar nuevo usuario
+        $data = json_decode(file_get_contents('php://input'), true);
+
+        $respuesta = [
+            "mensaje" => "Usuario registrado exitosamente",
+            "id_asignado" => 4, // valor simulado
+            "datos" => $data
+        ];
+
+        echo json_encode($respuesta, JSON_PRETTY_PRINT);
+
+    } else {
+        // Método no permitido
+        http_response_code(405);
+        echo json_encode(["error" => "Método no permitido"]);
+    }
+}
+
+// Ejecutar la función (solo si se llama directamente este archivo)
+servicioUsuarios();
+
+
+
+//hasta aqui 
+    }
 }
 
